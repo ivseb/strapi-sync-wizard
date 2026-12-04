@@ -1,0 +1,40 @@
+name: Vulnerabilities (Regia)
+
+# SBOM and vulnerability scan of the published image, sent to Regia (the reusable workflow is in
+# ivseb/regia-pipeline): after Publish Docker Image, every week for the version in production (new
+# CVEs appear after the release), and when Regia asks for it («Rilancia l'analisi»: Regia starts
+# this workflow with its GitHub App and the inputs below). The version is the highest git tag
+# (1.2.1): releases are not always created, tags are, and the image on Docker Hub has the same tag.
+on:
+  workflow_run:
+    workflows: ["Publish Docker Image"]
+    types: [completed]
+  schedule:
+    - cron: "29 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      regia_operation: { type: string, required: false }
+      cve: { type: string, required: false }
+      package: { type: string, required: false }
+      fix_branch: { type: string, required: false }
+      environment: { type: string, required: false }
+
+permissions:
+  contents: read
+
+jobs:
+  vulnerabilities:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+    uses: ivseb/regia-pipeline/.github/workflows/vulnerabilita.yml@v1.1
+    with:
+      service: strapi-sync-wizard
+      regia-url: https://mytrack.sbhouse.it
+      image: docker.io/isebben/strapi-sync-wizard
+      version-from: tags
+      tag-pattern: "[0-9]*"
+      tag-prefix: ""
+      regia-operation: ${{ inputs.regia_operation }}
+    secrets:
+      regia-token: ${{ secrets.REGIA_TOKEN }}
