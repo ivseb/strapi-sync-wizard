@@ -7,9 +7,9 @@ val kotlin_version: String by project
 val logback_version: String by project
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-    id("io.ktor.plugin") version "3.6.1"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    id("io.ktor.plugin") version "3.6.2"
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
 }
 java {
     sourceCompatibility = JavaVersion.VERSION_21
@@ -61,7 +61,7 @@ dependencies {
     implementation("io.ktor:ktor-client-logging")
     implementation("com.zaxxer:HikariCP:7.1.0")
     implementation("com.h2database:h2:$h2_version")
-    implementation("org.postgresql:postgresql:42.7.14")
+    implementation("org.postgresql:postgresql:42.7.15")
 //    implementation("org.postgresql:r2dbc-postgresql:1.0.7.RELEASE")
     implementation("io.ktor:ktor-server-netty")
     implementation("ch.qos.logback:logback-classic:$logback_version")
@@ -71,7 +71,7 @@ dependencies {
     implementation("org.apache.pdfbox:pdfbox:3.0.8")
     testImplementation("io.ktor:ktor-server-test-host")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:$kotlin_version")
-    testImplementation("io.mockk:mockk:1.14.12")
+    testImplementation("io.mockk:mockk:1.14.13")
     testImplementation("io.ktor:ktor-client-mock")
     testImplementation("io.ktor:ktor-network-tls-certificates")
 
