@@ -30,7 +30,7 @@ jobs:
     uses: ivseb/regia-pipeline/.github/workflows/vulnerabilita.yml@v1.1
     with:
       service: strapi-sync-wizard
-      regia-url: https://mytrack.sbhouse.it
+      regia-url: https://mytrack-dev.sbhouse.it
       image: docker.io/isebben/strapi-sync-wizard
       version-from: tags
       tag-pattern: "[0-9]*"
